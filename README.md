@@ -1,10 +1,56 @@
 # URL Shortener (Fullstack)
 
-This folder contains a minimal URL shortener project with backend (Express + MongoDB) and frontend (Vue 3).
+A simple fullstack URL shortener prototype implemented in this workspace.
 
-Structure
+What we built
+- Backend: Express API with MongoDB (Mongoose) providing auth, link creation, redirect, and basic analytics (click counts).
+- Frontend: Vite + Vue 3 single-page app (shorten form, dashboard, authentication, and responsive UI).
 
-- `backend/` — Express API, MongoDB models, redirect route
-- `frontend/` — Vite + Vue 3 minimal UI (shorten form, dashboard, auth)
+Key features
+- Create shortened links with optional custom alias.
+- Redirect route that issues an HTTP redirect and increments click counts.
+- User authentication (register / login) using JWT.
+- Dashboard to list links and view click counts.
 
-Follow README files in `backend` and `frontend` for running.
+Tech stack
+- Node.js + Express
+- MongoDB + Mongoose
+- Vue 3 + Vite
+- Pinia (state) + Vue Router
+- Axios for API requests
+- Tailwind (via CDN for quick styling)
+- bcryptjs, jsonwebtoken, express-validator
+
+Quick run (local)
+1) Backend
+
+```bash
+cd "url-shortener/backend"
+cp .env.example .env
+# Edit .env to set MONGO_URI and JWT_SECRET
+npm install
+npm run dev
+```
+
+2) Frontend
+
+```bash
+cd "url-shortener/frontend"
+npm install
+npm run dev
+```
+
+Notes
+- Default backend port: `4000` (see `backend/.env.example` or `server.js`).
+- Shortened links are served at `/r/:shortCode` — full example: `http://localhost:4000/r/okHqPdV`.
+- If a redirect does not increment clicks, check the redirect handler in `backend/routes/redirect.js` and server logs.
+- We removed `node_modules` from git and added a `.gitignore` to keep the repo clean.
+
+Where to look
+- Backend: `backend/server.js`, `backend/controllers`, `backend/models`, `backend/routes`.
+- Frontend: `frontend/src/views`, `frontend/src/components`, `frontend/src/services/api.js`.
+
+Next steps I can help with
+- Run both dev servers and test a shorten → redirect round-trip.
+- Add basic tests, Dockerfile, or CI.
+- Improve UI/UX or production Tailwind integration.
